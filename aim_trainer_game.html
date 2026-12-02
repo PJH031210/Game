@@ -70,7 +70,7 @@
 #aim-trainer .aim-target {
   position: absolute; width: clamp(54px, 7vw, 86px); aspect-ratio: 1;
   display: grid; place-items: center; transform: translate(-50%,-50%) rotate(var(--tilt, 0deg));
-  border: 2px solid #ffb72f; border-radius: 8px;
+  appearance:none; padding:0; border: 2px solid #ffb72f; border-radius: 8px;
   color: var(--aim-yellow); cursor: crosshair; overflow: hidden;
   background-color: rgba(255,138,17,.18);
   background-image: linear-gradient(rgba(255,170,33,.26) 1px, transparent 1px), linear-gradient(90deg, rgba(255,170,33,.26) 1px, transparent 1px);
@@ -97,21 +97,11 @@
 }
 #aim-trainer .aim-progress-fill { width:100%; height:100%; background:linear-gradient(90deg,#13dfc0,#62a8ff); box-shadow:0 0 12px #20dfff; transition:width .15s linear; }
 #aim-trainer .aim-weapon {
-  position:absolute; z-index:3; right:4.5%; bottom:-5%; width:clamp(150px, 22vw, 280px); opacity:.88;
-  filter: drop-shadow(0 12px 20px rgba(0,0,0,.75)); pointer-events:none; transform:rotate(-7deg);
+  position:absolute; z-index:3; right:1%; bottom:-8%; width:clamp(190px, 28vw, 360px);
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.72)); pointer-events:none;
+  transform:translate3d(var(--aim-gun-x, 0px), var(--aim-gun-y, 0px), 0) rotate(var(--aim-gun-angle, 0deg));
+  transform-origin:76% 84%; transition:transform .1s ease-out;
 }
-#aim-trainer .aim-weapon-hud {
-  position:absolute; z-index:5; left:22px; bottom:20px; min-width:180px;
-  color:#f2f6ff; text-shadow:0 2px 8px #000; pointer-events:none;
-}
-#aim-trainer .aim-weapon-name { font:700 15px/1 'Orbitron',sans-serif; letter-spacing:.08em; margin-bottom:10px; }
-#aim-trainer .aim-ammo {
-  display:flex; align-items:center; gap:12px; padding:9px 14px; width:max-content;
-  background:linear-gradient(90deg,rgba(28,47,115,.72),rgba(10,15,31,.75));
-  border-top:2px solid #506cff; border-radius:3px 12px 0 0; font:700 22px/1 'Orbitron',sans-serif;
-}
-#aim-trainer .aim-ammo svg { width:40px; height:28px; fill:#eef4ff; }
-#aim-trainer .aim-ammo strong { color:#6387ff; font-size:26px; }
 #aim-trainer .aim-overlay {
   position:absolute; z-index:8; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:12px; padding:28px; text-align:center;
@@ -144,10 +134,8 @@
   #aim-trainer .aim-time { top:63px; font-size:24px; }
   #aim-trainer .aim-clock { top:64px; left:calc(50% + 54px); width:17px; }
   #aim-trainer .aim-progress { left:12px; right:12px; top:105px; }
-  #aim-trainer .aim-weapon { right:-5%; width:180px; }
-  #aim-trainer .aim-weapon-hud { left:12px; bottom:12px; min-width:0; }
-  #aim-trainer .aim-ammo { padding:7px 9px; font-size:16px; }
-  #aim-trainer .aim-ammo svg { width:32px; }
+  #aim-trainer .aim-weapon { right:-7%; bottom:-8%; width:168px; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   #aim-trainer *, #aim-trainer *::before, #aim-trainer *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
@@ -205,19 +193,24 @@
     <div class="aim-progress"><div class="aim-progress-fill" id="aimProgress"></div></div>
     <div class="aim-crosshair" id="aimCrosshair" aria-hidden="true"></div>
     <div id="aimTargets" aria-label="표적"></div>
-    <svg class="aim-weapon" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><linearGradient id="gunMetal" x2="1" y2="1"><stop stop-color="#344459"/><stop offset=".45" stop-color="#111923"/><stop offset="1" stop-color="#05080d"/></linearGradient><linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#202a37"/><stop offset="1" stop-color="#080c13"/></linearGradient></defs>
-      <path d="M75 74q2-21 25-24l132 2q16 1 18 20l-7 55-82 6-8 38-39 4-6-51-30-8z" fill="url(#gunMetal)" stroke="#526174" stroke-width="5"/>
-      <path d="m112 165 46 1-3 101q-2 17-19 18l-47-5q-15-4-10-21z" fill="url(#gunGrip)" stroke="#334052" stroke-width="5"/>
-      <path d="m83 205 62 9m-65 13 63 8m-65 12 60 8" stroke="#445063" stroke-width="5" opacity=".7"/>
-      <path d="M105 59V43q0-8 10-8h93q11 0 12 10l-2 12" fill="#101720" stroke="#536378" stroke-width="5"/>
-      <circle cx="223" cy="93" r="7" fill="#ff6a2c"/><path d="M66 101h-28l5 14h26" fill="#080c12" stroke="#3c4b60" stroke-width="5"/>
-      <path d="M139 165q30 2 32 22l-4 10h-10l-3-10q-2-7-15-7" fill="none" stroke="#69788d" stroke-width="5"/>
+    <svg class="aim-weapon" id="aimGun" viewBox="0 0 420 460" aria-hidden="true">
+      <defs>
+        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#6c7c8b"/><stop offset=".18" stop-color="#303d4a"/><stop offset=".58" stop-color="#111923"/><stop offset="1" stop-color="#05090e"/></linearGradient>
+        <linearGradient id="gunGrip" x2="1" y2="1"><stop stop-color="#34404d"/><stop offset="1" stop-color="#0b1119"/></linearGradient>
+        <linearGradient id="glove" x2="0" y2="1"><stop stop-color="#333e4a"/><stop offset="1" stop-color="#0b1017"/></linearGradient>
+      </defs>
+      <path d="M284 460q-13-60-23-102l-20-60 75-33 39 83 65 112Z" fill="#101722" stroke="#354252" stroke-width="7"/>
+      <path d="M263 460q-12-50-31-95l-27-54 52-35 57 79 48 105Z" fill="#17212d" stroke="#455365" stroke-width="7"/>
+      <path d="M224 315q-24-10-41-35l-33-51q-8-13 5-23 11-8 23 4l20 20-15-46q-4-15 10-20 14-5 21 10l17 38-4-24q-2-15 12-18 15-2 19 14l7 34 4-19q4-15 17-12 14 4 11 19l-8 57q-4 32-31 48Z" fill="url(#glove)" stroke="#586779" stroke-width="6"/>
+      <path d="M70 116 91 77q7-13 24-15l160-7q18 0 23 17l8 45-11 46-119 17-5 38-46 13-14-50-34-13Z" fill="url(#gunSlide)" stroke="#8493a2" stroke-width="6"/>
+      <path d="m100 80 170-7q10 0 13 11l4 18-188 10Z" fill="#202b37" stroke="#536172" stroke-width="4"/>
+      <path d="M78 113 49 111l8 19 25 2m-17-20 8-18" fill="#090e14" stroke="#657487" stroke-width="5"/>
+      <path d="m151 171 54 4-4 18q-3 13-20 15l-18-3" fill="none" stroke="#a9b5c0" stroke-width="6"/>
+      <path d="m190 192 48 1 40 110q6 20-12 30l-35 17q-18 8-27-10l-43-91Z" fill="url(#gunGrip)" stroke="#788796" stroke-width="6"/>
+      <path d="m191 222 47 105m-60-88 46 104m-61-87 44 100" stroke="#566473" stroke-width="7" opacity=".8"/>
+      <path d="M126 72 124 91m26-22-2 18m26-20-2 18m26-20-2 18" stroke="#bac4cd" stroke-width="4" opacity=".55"/>
+      <path d="M264 105h24v14h-24z" fill="#ff6338"/><circle cx="274" cy="112" r="4" fill="#ffdf8a"/>
     </svg>
-    <div class="aim-weapon-hud" aria-hidden="true">
-      <div class="aim-weapon-name">PISTOL</div>
-      <div class="aim-ammo"><svg viewBox="0 0 64 40"><path d="M4 14h28l7-7h15v8h6v8h-8l-6 7H35l-4 7H18l3-8H9z"/></svg><strong>∞</strong><span>/ ∞</span></div>
-    </div>
     <div class="aim-overlay" id="aimOverlay">
       <div class="aim-overlay-kicker">TACTICAL AIM TRAINING</div>
       <h2 class="aim-overlay-title" id="aimOverlayTitle">사격 준비</h2>
@@ -244,6 +237,7 @@
   var timeNode = document.getElementById('aimTime');
   var progressNode = document.getElementById('aimProgress');
   var crosshair = document.getElementById('aimCrosshair');
+  var gun = document.getElementById('aimGun');
   var running = false, score = 0, misses = 0, startedAt = 0, timerId = null;
   var lastHit = null, switchTotal = 0, switchCount = 0;
   var targetNodes = [];
@@ -265,29 +259,46 @@
     if (left <= 5) timeNode.style.color = '#ff274f';
     else timeNode.style.color = '#ff4c79';
   }
-  function choosePosition(except){
+  function choosePosition(except, node){
     var box = arena.getBoundingClientRect();
     var width = box.width, height = box.height;
-    var candidate, tries = 0;
-    do {
-      candidate = {
-        x: safeSide + Math.random() * (100 - safeSide * 2),
-        y: safeTop + Math.random() * (safeBottom - safeTop),
-        px: 0, py: 0
-      };
+    var size = Math.max(54, node ? node.offsetWidth : 64);
+    var padX = size / 2 + 12, padY = size / 2 + 14;
+    var minX = Math.max(8, padX / width * 100);
+    var maxX = 100 - minX;
+    var minY = Math.max(18, padY / height * 100);
+    var maxY = Math.min(78, 100 - minY);
+    var minGap = size + 14;
+    var others = targetNodes.filter(function(other){ return other !== node && !other.hidden; })
+      .map(function(other){ return {x:parseFloat(other.dataset.x), y:parseFloat(other.dataset.y)}; });
+    function valid(point){
+      if (except && Math.hypot(point.px-except.x, point.py-except.y) < size + 10) return false;
+      return !others.some(function(other){
+        return Math.abs(point.px-other.x) < minGap && Math.abs(point.py-other.y) < minGap;
+      });
+    }
+    var candidate;
+    for(var tries=0; tries<160; tries++){
+      candidate = {x:minX+Math.random()*(maxX-minX), y:minY+Math.random()*(maxY-minY)};
       candidate.px = candidate.x * width / 100;
       candidate.py = candidate.y * height / 100;
-      tries++;
-    } while (except && tries < 20 && Math.hypot(candidate.px - except.px, candidate.py - except.py) < Math.min(width, height) * .22);
+      if(valid(candidate)) return candidate;
+    }
+    var columns = [minX, (minX+maxX)/2, maxX];
+    var rows = [minY, minY+(maxY-minY)*.35, minY+(maxY-minY)*.7, maxY];
+    for(var r=0;r<rows.length;r++) for(var c=0;c<columns.length;c++){
+      candidate={x:columns[c],y:rows[r],px:columns[c]*width/100,py:rows[r]*height/100};
+      if(valid(candidate)) return candidate;
+    }
     return candidate;
   }
   function reposition(node, except){
-    var p = choosePosition(except);
+    var p = choosePosition(except, node);
     node.style.left = p.x + '%';
     node.style.top = p.y + '%';
     node.dataset.x = p.px;
     node.dataset.y = p.py;
-    node.style.setProperty('--tilt', ((Math.random() * 8) - 4) + 'deg');
+    node.style.setProperty('--tilt', '0deg');
     return p;
   }
   function makeTarget(){
@@ -353,9 +364,16 @@
   }
   arena.addEventListener('pointermove',function(event){
     var rect=arena.getBoundingClientRect();
-    crosshair.style.left=(event.clientX-rect.left)+'px';
-    crosshair.style.top=(event.clientY-rect.top)+'px';
+    var x=event.clientX-rect.left, y=event.clientY-rect.top;
+    crosshair.style.left=x+'px';
+    crosshair.style.top=y+'px';
     if(running) crosshair.style.display='block';
+    var dx=x-rect.width*.82, dy=y-rect.height*.86;
+    var angle=Math.atan2(dy,dx)*180/Math.PI+128;
+    angle=Math.max(-45,Math.min(35,angle));
+    gun.style.setProperty('--aim-gun-x',((x/rect.width-.5)*30)+'px');
+    gun.style.setProperty('--aim-gun-y',((y/rect.height-.5)*20)+'px');
+    gun.style.setProperty('--aim-gun-angle',angle+'deg');
   });
   arena.addEventListener('pointerleave',function(){crosshair.style.display='none';});
   arena.addEventListener('click',function(event){
@@ -366,6 +384,10 @@
   });
   startButton.addEventListener('click',start);
   for(var i=0;i<TARGET_COUNT;i++) makeTarget();
-  window.addEventListener('resize',function(){ targetNodes.forEach(function(node){ if(!node.hidden) reposition(node,null); }); });
+  function arrangeTargets(){
+    targetNodes.forEach(function(node){ node.hidden=true; });
+    targetNodes.forEach(function(node){ node.hidden=false; reposition(node,null); });
+  }
+  window.addEventListener('resize',arrangeTargets); });
 })();
 </script>
