@@ -1,200 +1,371 @@
 <style>
-@keyframes popIn { from { transform: translate(-50%,-50%) scale(0.3); opacity:0; } to { transform: translate(-50%,-50%) scale(1); opacity:1; } }
-@keyframes floatUp { from { transform: translate(-50%,-50%) translateY(0); opacity:1; } to { transform: translate(-50%,-50%) translateY(-36px); opacity:0; } }
-#target { animation: popIn 0.15s ease-out; }
-.hitPop { position:absolute; font-size:15px; font-weight:500; pointer-events:none; animation: floatUp 0.5s ease-out forwards; }
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+
+#aim-trainer {
+  --aim-cyan: #49e5ff;
+  --aim-blue: #526cff;
+  --aim-orange: #ff9c24;
+  --aim-yellow: #ffd84a;
+  --aim-ink: #050a14;
+  color: #f4f8ff;
+  font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 600px;
+  background: #080d18;
+  border: 1px solid rgba(103, 159, 255, .32);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 0 50px rgba(36,85,160,.1);
+}
+#aim-trainer * { box-sizing: border-box; }
+#aim-trainer .aim-hud {
+  position: absolute; z-index: 5; inset: 18px 22px auto;
+  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px;
+  align-items: start; pointer-events: none;
+}
+#aim-trainer .aim-stat { min-width: 0; }
+#aim-trainer .aim-stat:nth-child(2), #aim-trainer .aim-stat:nth-child(3) { text-align: center; }
+#aim-trainer .aim-stat:nth-child(4) { text-align: right; }
+#aim-trainer .aim-label {
+  color: #e3edff; font: 700 clamp(11px, 1.25vw, 16px)/1 'Orbitron', sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 8px #000;
+  margin: 0 0 8px;
+}
+#aim-trainer .aim-readout {
+  min-height: 52px; min-width: 130px; display: inline-flex; justify-content: center; align-items: center;
+  padding: 5px 20px; color: #f7fbff;
+  background: linear-gradient(135deg, rgba(43,70,148,.86), rgba(8,13,31,.92));
+  border: 1px solid #536eff; border-radius: 3px 13px 3px 13px;
+  box-shadow: 0 0 18px rgba(73,108,255,.18), inset 0 0 16px rgba(80,112,255,.12);
+  font: 700 clamp(19px, 2vw, 29px)/1 'Orbitron', sans-serif;
+  text-shadow: 0 0 14px rgba(128,183,255,.5);
+}
+#aim-trainer .aim-stat--score .aim-readout {
+  border-color: #21e0bd; background: linear-gradient(135deg, rgba(0,111,92,.9), rgba(8,18,27,.96));
+  min-width: 150px; clip-path: polygon(0 0,100% 0,100% 84%,94% 100%,12% 100%,0 78%);
+}
+#aim-trainer .aim-stat--score .aim-value { display: block; }
+#aim-trainer .aim-time {
+  position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+  color: #ff4c79; font: 800 clamp(24px, 3vw, 40px)/1 'Orbitron', sans-serif;
+  text-shadow: 0 0 18px rgba(255,54,111,.5);
+}
+#aim-trainer .aim-clock {
+  position: absolute; top: 3px; left: calc(50% + 76px);
+  width: 24px; height: 24px; color: #d9e9ff;
+}
+#aim-trainer .aim-arena {
+  position: absolute; inset: 0; overflow: hidden; cursor: crosshair;
+  background: radial-gradient(ellipse at 50% 49%, rgba(40,59,92,.55), transparent 54%), #101725;
+}
+#aim-trainer .aim-room { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#aim-trainer .aim-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.42), transparent 18%, transparent 83%, rgba(0,0,0,.48)),
+    linear-gradient(180deg, rgba(0,0,0,.3), transparent 28%, transparent 72%, rgba(0,0,0,.42)),
+    radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.45) 100%);
+}
+#aim-trainer .aim-target {
+  position: absolute; width: clamp(54px, 7vw, 86px); aspect-ratio: 1;
+  display: grid; place-items: center; transform: translate(-50%,-50%) rotate(var(--tilt, 0deg));
+  border: 2px solid #ffb72f; border-radius: 8px;
+  color: var(--aim-yellow); cursor: crosshair; overflow: hidden;
+  background-color: rgba(255,138,17,.18);
+  background-image: linear-gradient(rgba(255,170,33,.26) 1px, transparent 1px), linear-gradient(90deg, rgba(255,170,33,.26) 1px, transparent 1px);
+  background-size: 6px 6px;
+  box-shadow: 0 0 20px rgba(255,148,24,.58), inset 0 0 22px rgba(255,143,20,.3);
+  animation: aim-pop .16s ease-out both;
+}
+#aim-trainer .aim-target::before { content:''; position:absolute; inset:4px; border:1px solid rgba(255,211,94,.5); border-radius:4px; }
+#aim-trainer .aim-target svg { position: relative; z-index: 1; width: 46%; filter: drop-shadow(0 0 5px #ff9d00); }
+#aim-trainer .aim-target:hover { background-color: rgba(255,183,43,.34); }
+#aim-trainer .aim-target.is-hit { animation: aim-hit .13s ease-out forwards; }
+#aim-trainer .aim-crosshair {
+  position: absolute; z-index: 4; width: 26px; height: 26px; display: none;
+  transform: translate(-50%,-50%); pointer-events:none;
+}
+#aim-trainer .aim-crosshair::before, #aim-trainer .aim-crosshair::after {
+  content:''; position:absolute; background:#6efff2; box-shadow:0 0 6px #21dfff, 0 1px 3px #000;
+}
+#aim-trainer .aim-crosshair::before { width:2px; height:24px; left:12px; top:1px; }
+#aim-trainer .aim-crosshair::after { height:2px; width:24px; top:12px; left:1px; }
+#aim-trainer .aim-progress {
+  position:absolute; z-index:5; left:22px; right:22px; top:94px; height:4px; overflow:hidden;
+  background:rgba(128,156,197,.23); border-radius:4px; pointer-events:none;
+}
+#aim-trainer .aim-progress-fill { width:100%; height:100%; background:linear-gradient(90deg,#13dfc0,#62a8ff); box-shadow:0 0 12px #20dfff; transition:width .15s linear; }
+#aim-trainer .aim-weapon {
+  position:absolute; z-index:3; right:4.5%; bottom:-5%; width:clamp(150px, 22vw, 280px); opacity:.88;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,.75)); pointer-events:none; transform:rotate(-7deg);
+}
+#aim-trainer .aim-weapon-hud {
+  position:absolute; z-index:5; left:22px; bottom:20px; min-width:180px;
+  color:#f2f6ff; text-shadow:0 2px 8px #000; pointer-events:none;
+}
+#aim-trainer .aim-weapon-name { font:700 15px/1 'Orbitron',sans-serif; letter-spacing:.08em; margin-bottom:10px; }
+#aim-trainer .aim-ammo {
+  display:flex; align-items:center; gap:12px; padding:9px 14px; width:max-content;
+  background:linear-gradient(90deg,rgba(28,47,115,.72),rgba(10,15,31,.75));
+  border-top:2px solid #506cff; border-radius:3px 12px 0 0; font:700 22px/1 'Orbitron',sans-serif;
+}
+#aim-trainer .aim-ammo svg { width:40px; height:28px; fill:#eef4ff; }
+#aim-trainer .aim-ammo strong { color:#6387ff; font-size:26px; }
+#aim-trainer .aim-overlay {
+  position:absolute; z-index:8; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; padding:28px; text-align:center;
+  background:rgba(4,9,20,.78); backdrop-filter:blur(8px);
+}
+#aim-trainer .aim-overlay[hidden] { display:none; }
+#aim-trainer .aim-overlay-kicker { color:#5de8ff; font:700 12px/1 'Orbitron',sans-serif; letter-spacing:.22em; }
+#aim-trainer .aim-overlay-title { color:#fff; font:800 clamp(25px,4vw,48px)/1.1 'Orbitron',sans-serif; margin:0; text-shadow:0 0 24px rgba(60,120,255,.55); }
+#aim-trainer .aim-overlay-sub { color:#c3d0e7; font-size:17px; margin:0; }
+#aim-trainer .aim-start {
+  margin-top:8px; min-width:190px; padding:13px 24px; border:1px solid #23e1c3; border-radius:4px 14px;
+  background:linear-gradient(135deg,#087c75,#102a44); color:#f5ffff; font:700 15px 'Orbitron',sans-serif;
+  letter-spacing:.08em; cursor:pointer; box-shadow:0 0 25px rgba(35,225,195,.22);
+}
+#aim-trainer .aim-start:hover { filter:brightness(1.2); }
+#aim-trainer .aim-pop {
+  position:absolute; z-index:6; transform:translate(-50%,-50%); pointer-events:none;
+  color:#8dffe8; font:700 18px 'Orbitron',sans-serif; text-shadow:0 0 12px #00d8c8;
+  animation:aim-float .55s ease-out forwards;
+}
+@keyframes aim-pop { from { opacity:0; scale:.65 } to { opacity:1; scale:1 } }
+@keyframes aim-hit { to { opacity:0; scale:.55 } }
+@keyframes aim-float { to { opacity:0; translate:0 -30px } }
+@media (max-width:640px) {
+  #aim-trainer { min-height:540px; border-radius:12px; }
+  #aim-trainer .aim-hud { inset:14px 12px auto; gap:6px; }
+  #aim-trainer .aim-label { letter-spacing:.02em; font-size:9px; margin-bottom:6px; }
+  #aim-trainer .aim-readout { min-width:0; width:100%; min-height:42px; padding:5px 4px; font-size:clamp(14px,4vw,20px); }
+  #aim-trainer .aim-stat--score .aim-readout { min-width:0; }
+  #aim-trainer .aim-time { top:63px; font-size:24px; }
+  #aim-trainer .aim-clock { top:64px; left:calc(50% + 54px); width:17px; }
+  #aim-trainer .aim-progress { left:12px; right:12px; top:105px; }
+  #aim-trainer .aim-weapon { right:-5%; width:180px; }
+  #aim-trainer .aim-weapon-hud { left:12px; bottom:12px; min-width:0; }
+  #aim-trainer .aim-ammo { padding:7px 9px; font-size:16px; }
+  #aim-trainer .aim-ammo svg { width:32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aim-trainer *, #aim-trainer *::before, #aim-trainer *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
 </style>
-<h2 class="sr-only">에임 연습 게임: 사격장 배경 위에 제한 시간 안에 무작위로 나타나는 표적을 마우스로 최대한 많이 클릭하는 반응속도 게임입니다.</h2>
-<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-  <div id="missPill" style="display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:var(--surface-1); border:0.5px solid var(--border); white-space:nowrap;">
-    <i class="ti ti-x" style="font-size:15px;" aria-hidden="true"></i>
-    <span id="missText" style="font-size:14px; font-weight:500; color:var(--text-primary);">미스 0</span>
-  </div>
-  <div style="text-align:center;">
-    <div style="font-size:12px; color:var(--text-secondary);">점수</div>
-    <div id="scoreText" style="font-size:28px; font-weight:500; color:var(--text-primary); line-height:1.1;">0</div>
-  </div>
-  <div id="timePill" style="display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:var(--surface-1); border:0.5px solid var(--border); white-space:nowrap;">
-    <i class="ti ti-clock" style="font-size:15px;" aria-hidden="true"></i>
-    <span id="timeText" style="font-size:14px; font-weight:500; color:var(--text-primary);">20초</span>
-  </div>
-</div>
-<div style="width:100%; height:4px; border-radius:2px; background:var(--surface-1); margin-bottom:14px; overflow:hidden;">
-  <div id="progressBar" style="height:100%; width:100%; background:var(--fill-accent); transition:width 1s linear, background 0.3s;"></div>
-</div>
-<div id="area" style="position:relative; width:100%; height:320px; border:0.5px solid var(--border); border-radius:var(--radius); overflow:hidden; cursor:crosshair;">
-  <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
-    <rect x="0" y="0" width="800" height="190" fill="#B7CFE0"></rect>
-    <rect x="0" y="190" width="800" height="130" fill="#C4AE81"></rect>
-    <rect x="0" y="0" width="800" height="10" fill="#3B3B3B"></rect>
-    <rect x="30" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="90" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="150" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="210" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="270" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="330" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="390" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="450" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="510" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="570" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="630" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="690" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <rect x="750" y="0" width="20" height="10" fill="#E8C24A"></rect>
-    <line x1="0" y1="320" x2="400" y2="185" stroke="#AE9868" stroke-width="2"></line>
-    <line x1="200" y1="320" x2="400" y2="185" stroke="#AE9868" stroke-width="2"></line>
-    <line x1="400" y1="320" x2="400" y2="185" stroke="#AE9868" stroke-width="2"></line>
-    <line x1="600" y1="320" x2="400" y2="185" stroke="#AE9868" stroke-width="2"></line>
-    <line x1="800" y1="320" x2="400" y2="185" stroke="#AE9868" stroke-width="2"></line>
-    <line x1="0" y1="190" x2="800" y2="190" stroke="#8E9CA8" stroke-width="2"></line>
-    <rect x="8" y="60" width="14" height="130" fill="#6B4A2E"></rect>
-    <rect x="778" y="60" width="14" height="130" fill="#6B4A2E"></rect>
-    <g transform="translate(280,190) scale(0.45)">
-      <path d="M -16,34 L -16,-10 Q -16,-26 0,-30 Q 16,-26 16,-10 L 16,34 Z" fill="#5C4A38"></path>
-      <circle cx="0" cy="-34" r="8" fill="#5C4A38"></circle>
-    </g>
-    <g transform="translate(400,190) scale(0.6)">
-      <path d="M -16,34 L -16,-10 Q -16,-26 0,-30 Q 16,-26 16,-10 L 16,34 Z" fill="#5C4A38"></path>
-      <circle cx="0" cy="-34" r="8" fill="#5C4A38"></circle>
-    </g>
-    <g transform="translate(520,190) scale(0.45)">
-      <path d="M -16,34 L -16,-10 Q -16,-26 0,-30 Q 16,-26 16,-10 L 16,34 Z" fill="#5C4A38"></path>
-      <circle cx="0" cy="-34" r="8" fill="#5C4A38"></circle>
-    </g>
-  </svg>
-  <div id="target" style="position:absolute; width:64px; height:64px; display:none; align-items:center; justify-content:center; border-radius:50%; background:#D85A30; transform:translate(-50%,-50%);">
-    <div style="width:40px; height:40px; border-radius:50%; background:#f7f4ec; display:flex; align-items:center; justify-content:center;">
-      <div style="width:16px; height:16px; border-radius:50%; background:#D85A30;"></div>
+
+<section id="aim-trainer" aria-label="에임 트레이너 FPS 사격 연습장">
+  <div class="aim-arena" id="aimArena">
+    <svg class="aim-room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="aimWall" x2="0" y2="1"><stop stop-color="#1b2637"/><stop offset=".58" stop-color="#111a28"/><stop offset="1" stop-color="#090e18"/></linearGradient>
+        <linearGradient id="aimFloor" x2="0" y2="1"><stop stop-color="#141c2a"/><stop offset="1" stop-color="#070b12"/></linearGradient>
+        <linearGradient id="aimFrame" x2="1" y2="1"><stop stop-color="#365275"/><stop offset=".45" stop-color="#17283f"/><stop offset="1" stop-color="#6488aa"/></linearGradient>
+        <filter id="aimGlow"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <rect width="1600" height="900" fill="#0a101b"/>
+      <path d="M0 0h1600v170L1250 250H350L0 170Z" fill="#151e2c"/>
+      <path d="M0 170 350 250v500L0 900Zm1600 0-350 80v500l350-150Z" fill="#131c29"/>
+      <path d="M350 250h900v500H350z" fill="url(#aimWall)" stroke="#35455a" stroke-width="8"/>
+      <path d="M0 170 350 250v500L0 900M1600 170l-350 80v500l350 150" fill="none" stroke="#28364a" stroke-width="16"/>
+      <path d="M0 170h350m900 0h350M0 740h350m900 0h350" stroke="#374962" stroke-width="10"/>
+      <path d="M350 390h900M350 560h900M350 680h900M610 250v500M990 250v500" stroke="#202d40" stroke-width="5"/>
+      <path d="M415 274h770v458H415z" fill="none" stroke="#82b8ec" stroke-width="18" opacity=".75" filter="url(#aimGlow)"/>
+      <path d="M415 274h770v458H415z" fill="none" stroke="url(#aimFrame)" stroke-width="18"/>
+      <path d="M420 280h762v446H420z" fill="none" stroke="#d0edff" stroke-width="5" opacity=".8"/>
+      <path d="M0 900 350 750h900l350 150Z" fill="url(#aimFloor)"/>
+      <path d="m0 900 800-150 800 150M240 900l425-150m695 150L935 750" fill="none" stroke="#263449" stroke-width="5"/>
+      <circle cx="800" cy="510" r="120" fill="none" stroke="#25364b" stroke-width="15" opacity=".55"/>
+      <circle cx="800" cy="510" r="78" fill="none" stroke="#25364b" stroke-width="10" opacity=".55"/>
+      <circle cx="800" cy="510" r="30" fill="#1c2a3c" opacity=".65"/>
+      <path d="M0 160h1600v18H0z" fill="#080d15"/>
+      <path d="M55 160h210v18H55zm290 0h210v18H345zm290 0h210v18H635zm290 0h210v18H925zm290 0h210v18h-210z" fill="#d6e4f3" opacity=".22"/>
+    </svg>
+    <div class="aim-vignette"></div>
+    <div class="aim-hud" aria-live="polite">
+      <div class="aim-stat">
+        <div class="aim-label">Accuracy</div>
+        <div class="aim-readout" id="aimAccuracy">100.00%</div>
+      </div>
+      <div class="aim-stat aim-stat--score">
+        <div class="aim-label">Score</div>
+        <div class="aim-readout"><span class="aim-value" id="aimScore">0</span></div>
+      </div>
+      <div class="aim-stat">
+        <div class="aim-label">Kills/Sec</div>
+        <div class="aim-readout" id="aimKps">0.00</div>
+      </div>
+      <div class="aim-stat">
+        <div class="aim-label">Switch Speed</div>
+        <div class="aim-readout" id="aimSwitch">0.00 °/s</div>
+      </div>
+      <div class="aim-time" id="aimTime">30</div>
+      <svg class="aim-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M9 2h6"/></svg>
+    </div>
+    <div class="aim-progress"><div class="aim-progress-fill" id="aimProgress"></div></div>
+    <div class="aim-crosshair" id="aimCrosshair" aria-hidden="true"></div>
+    <div id="aimTargets" aria-label="표적"></div>
+    <svg class="aim-weapon" viewBox="0 0 300 300" aria-hidden="true">
+      <defs><linearGradient id="gunMetal" x2="1" y2="1"><stop stop-color="#344459"/><stop offset=".45" stop-color="#111923"/><stop offset="1" stop-color="#05080d"/></linearGradient><linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#202a37"/><stop offset="1" stop-color="#080c13"/></linearGradient></defs>
+      <path d="M75 74q2-21 25-24l132 2q16 1 18 20l-7 55-82 6-8 38-39 4-6-51-30-8z" fill="url(#gunMetal)" stroke="#526174" stroke-width="5"/>
+      <path d="m112 165 46 1-3 101q-2 17-19 18l-47-5q-15-4-10-21z" fill="url(#gunGrip)" stroke="#334052" stroke-width="5"/>
+      <path d="m83 205 62 9m-65 13 63 8m-65 12 60 8" stroke="#445063" stroke-width="5" opacity=".7"/>
+      <path d="M105 59V43q0-8 10-8h93q11 0 12 10l-2 12" fill="#101720" stroke="#536378" stroke-width="5"/>
+      <circle cx="223" cy="93" r="7" fill="#ff6a2c"/><path d="M66 101h-28l5 14h26" fill="#080c12" stroke="#3c4b60" stroke-width="5"/>
+      <path d="M139 165q30 2 32 22l-4 10h-10l-3-10q-2-7-15-7" fill="none" stroke="#69788d" stroke-width="5"/>
+    </svg>
+    <div class="aim-weapon-hud" aria-hidden="true">
+      <div class="aim-weapon-name">PISTOL</div>
+      <div class="aim-ammo"><svg viewBox="0 0 64 40"><path d="M4 14h28l7-7h15v8h6v8h-8l-6 7H35l-4 7H18l3-8H9z"/></svg><strong>∞</strong><span>/ ∞</span></div>
+    </div>
+    <div class="aim-overlay" id="aimOverlay">
+      <div class="aim-overlay-kicker">TACTICAL AIM TRAINING</div>
+      <h2 class="aim-overlay-title" id="aimOverlayTitle">사격 준비</h2>
+      <p class="aim-overlay-sub" id="aimOverlaySub">30초 동안 주황색 표적을 빠르게 맞혀 보세요.</p>
+      <button class="aim-start" id="aimStart">훈련 시작</button>
     </div>
   </div>
-  <div id="overlay" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:var(--surface-1);">
-    <i id="overlayIcon" class="ti ti-target" style="font-size:32px; color:var(--text-accent);" aria-hidden="true"></i>
-    <div id="overlayTitle" style="font-size:18px; font-weight:500; color:var(--text-primary);">준비되면 시작하세요</div>
-    <div id="overlaySub" style="font-size:14px; color:var(--text-secondary);">20초 동안 표적을 최대한 많이 클릭하세요</div>
-    <button id="startBtn" style="margin-top:6px;"><i class="ti ti-player-play" style="font-size:16px; vertical-align:-2px; margin-right:6px;" aria-hidden="true"></i>시작</button>
-  </div>
-</div>
+</section>
 
 <script>
 (function(){
-  var DURATION = 20;
-  var AREA_MARGIN = 8;
-  var TARGET_HALF = 5;
+  var DURATION = 30;
+  var TARGET_COUNT = 3;
+  var arena = document.getElementById('aimArena');
+  var targetsLayer = document.getElementById('aimTargets');
+  var overlay = document.getElementById('aimOverlay');
+  var overlayTitle = document.getElementById('aimOverlayTitle');
+  var overlaySub = document.getElementById('aimOverlaySub');
+  var startButton = document.getElementById('aimStart');
+  var scoreNode = document.getElementById('aimScore');
+  var accuracyNode = document.getElementById('aimAccuracy');
+  var kpsNode = document.getElementById('aimKps');
+  var switchNode = document.getElementById('aimSwitch');
+  var timeNode = document.getElementById('aimTime');
+  var progressNode = document.getElementById('aimProgress');
+  var crosshair = document.getElementById('aimCrosshair');
+  var running = false, score = 0, misses = 0, startedAt = 0, timerId = null;
+  var lastHit = null, switchTotal = 0, switchCount = 0;
+  var targetNodes = [];
+  var safeTop = 19, safeBottom = 75, safeSide = 10;
 
-  var area = document.getElementById('area');
-  var target = document.getElementById('target');
-  var overlay = document.getElementById('overlay');
-  var overlayIcon = document.getElementById('overlayIcon');
-  var overlayTitle = document.getElementById('overlayTitle');
-  var overlaySub = document.getElementById('overlaySub');
-  var startBtn = document.getElementById('startBtn');
-  var timePill = document.getElementById('timePill');
-  var timeText = document.getElementById('timeText');
-  var scoreText = document.getElementById('scoreText');
-  var missPill = document.getElementById('missPill');
-  var missText = document.getElementById('missText');
-  var progressBar = document.getElementById('progressBar');
-
-  var running = false;
-  var score = 0;
-  var misses = 0;
-  var timeLeft = DURATION;
-  var timerId = null;
-
-  function randomPosition(){
-    var x = AREA_MARGIN + TARGET_HALF + Math.random() * (100 - 2 * (AREA_MARGIN + TARGET_HALF));
-    var y = AREA_MARGIN + TARGET_HALF + Math.random() * (100 - 2 * (AREA_MARGIN + TARGET_HALF));
-    return { x: x, y: y };
+  function accuracy(){
+    var shots = score + misses;
+    return shots ? (score / shots * 100) : 100;
   }
-
-  function spawnTarget(){
-    var pos = randomPosition();
-    target.style.left = pos.x + '%';
-    target.style.top = pos.y + '%';
-    target.style.display = 'none';
-    void target.offsetWidth;
-    target.style.display = 'flex';
+  function updateHud(){
+    var elapsed = Math.max(.1, (Date.now() - startedAt) / 1000);
+    scoreNode.textContent = score;
+    accuracyNode.textContent = accuracy().toFixed(2) + '%';
+    kpsNode.textContent = (score / elapsed).toFixed(2);
+    switchNode.textContent = (switchCount ? switchTotal / switchCount : 0).toFixed(2) + ' °/s';
+    var left = Math.max(0, DURATION - (Date.now() - startedAt) / 1000);
+    timeNode.textContent = Math.ceil(left);
+    progressNode.style.width = (left / DURATION * 100) + '%';
+    if (left <= 5) timeNode.style.color = '#ff274f';
+    else timeNode.style.color = '#ff4c79';
   }
-
-  function updateTimeText(){
-    timeText.textContent = timeLeft + '초';
-    var low = timeLeft <= 5;
-    timeText.style.color = low ? 'var(--text-danger)' : 'var(--text-primary)';
-    timePill.style.background = low ? 'var(--bg-danger)' : 'var(--surface-1)';
-    progressBar.style.width = Math.max(0, (timeLeft / DURATION) * 100) + '%';
-    progressBar.style.background = low ? 'var(--fill-danger)' : 'var(--fill-accent)';
+  function choosePosition(except){
+    var box = arena.getBoundingClientRect();
+    var width = box.width, height = box.height;
+    var candidate, tries = 0;
+    do {
+      candidate = {
+        x: safeSide + Math.random() * (100 - safeSide * 2),
+        y: safeTop + Math.random() * (safeBottom - safeTop),
+        px: 0, py: 0
+      };
+      candidate.px = candidate.x * width / 100;
+      candidate.py = candidate.y * height / 100;
+      tries++;
+    } while (except && tries < 20 && Math.hypot(candidate.px - except.px, candidate.py - except.py) < Math.min(width, height) * .22);
+    return candidate;
   }
-
-  function tick(){
-    timeLeft -= 1;
-    updateTimeText();
-    if (timeLeft <= 0){
-      endGame();
-    }
+  function reposition(node, except){
+    var p = choosePosition(except);
+    node.style.left = p.x + '%';
+    node.style.top = p.y + '%';
+    node.dataset.x = p.px;
+    node.dataset.y = p.py;
+    node.style.setProperty('--tilt', ((Math.random() * 8) - 4) + 'deg');
+    return p;
   }
-
-  function startGame(){
-    score = 0;
-    misses = 0;
-    timeLeft = DURATION;
-    running = true;
-    scoreText.textContent = score;
-    missText.textContent = '미스 ' + misses;
-    missPill.style.background = 'var(--surface-1)';
-    missPill.style.color = 'var(--text-primary)';
-    updateTimeText();
-    overlay.style.display = 'none';
-    spawnTarget();
-    timerId = setInterval(tick, 1000);
+  function makeTarget(){
+    var node = document.createElement('button');
+    node.type = 'button';
+    node.className = 'aim-target';
+    node.setAttribute('aria-label','표적 맞히기');
+    node.innerHTML = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="4"/><path d="M24 2v8m0 28v8M2 24h8m28 0h8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+    node.addEventListener('click', function(event){
+      event.stopPropagation();
+      if (!running) return;
+      var now = Date.now();
+      var current = {x:parseFloat(node.dataset.x), y:parseFloat(node.dataset.y)};
+      if (lastHit) {
+        var distance = Math.hypot(current.x-lastHit.x, current.y-lastHit.y);
+        var seconds = Math.max(.08, (now-lastHit.time)/1000);
+        switchTotal += Math.atan2(distance, Math.max(1, arena.clientWidth)) * 180 / Math.PI / seconds;
+        switchCount++;
+      }
+      lastHit = {x:current.x,y:current.y,time:now};
+      score++;
+      pop(event.clientX, event.clientY, '+1');
+      node.classList.add('is-hit');
+      window.setTimeout(function(){
+        node.classList.remove('is-hit');
+        reposition(node, current);
+        updateHud();
+      }, 100);
+    });
+    targetsLayer.appendChild(node);
+    targetNodes.push(node);
+    reposition(node, null);
   }
-
-  function endGame(){
-    running = false;
-    clearInterval(timerId);
-    target.style.display = 'none';
-    var attempts = score + misses;
-    var accuracy = attempts > 0 ? Math.round((score / attempts) * 100) : 0;
-    overlayIcon.className = 'ti ti-trophy';
-    overlayTitle.textContent = '점수 ' + score + '점';
-    overlaySub.textContent = '정확도 ' + accuracy + '%';
-    startBtn.innerHTML = '<i class="ti ti-refresh" style="font-size:16px; vertical-align:-2px; margin-right:6px;" aria-hidden="true"></i>다시 시작';
-    overlay.style.display = 'flex';
+  function pop(clientX, clientY, text){
+    var rect = arena.getBoundingClientRect(), node = document.createElement('div');
+    node.className = 'aim-pop'; node.textContent = text;
+    node.style.left = (clientX-rect.left) + 'px'; node.style.top = (clientY-rect.top) + 'px';
+    arena.appendChild(node);
+    window.setTimeout(function(){ node.remove(); }, 600);
   }
-
-  function showPop(x, y, text, color){
-    var pop = document.createElement('div');
-    pop.className = 'hitPop';
-    pop.textContent = text;
-    pop.style.left = x + '%';
-    pop.style.top = y + '%';
-    pop.style.color = color;
-    area.appendChild(pop);
-    setTimeout(function(){ pop.remove(); }, 500);
-  }
-
-  target.addEventListener('click', function(e){
-    e.stopPropagation();
+  function finish(){
     if (!running) return;
-    score += 1;
-    scoreText.textContent = score;
-    showPop(parseFloat(target.style.left), parseFloat(target.style.top), '+1', '#0F6E56');
-    spawnTarget();
+    running = false; window.clearInterval(timerId);
+    targetNodes.forEach(function(node){ node.hidden = true; });
+    crosshair.style.display = 'none';
+    var elapsed = Math.min(DURATION, Math.max(.1,(Date.now()-startedAt)/1000));
+    var rate = (score/elapsed).toFixed(2);
+    overlayTitle.textContent = '훈련 완료';
+    overlaySub.textContent = '점수 ' + score + ' · 정확도 ' + accuracy().toFixed(1) + '% · ' + rate + ' K/S';
+    startButton.textContent = '다시 훈련';
+    overlay.hidden = false;
+  }
+  function start(){
+    score=0; misses=0; switchTotal=0; switchCount=0; lastHit=null;
+    startedAt=Date.now(); running=true;
+    targetNodes.forEach(function(node){ node.hidden=false; reposition(node,null); });
+    overlay.hidden=true; updateHud();
+    window.clearInterval(timerId);
+    timerId=window.setInterval(function(){
+      updateHud();
+      if (Date.now()-startedAt >= DURATION*1000) finish();
+    },100);
+  }
+  arena.addEventListener('pointermove',function(event){
+    var rect=arena.getBoundingClientRect();
+    crosshair.style.left=(event.clientX-rect.left)+'px';
+    crosshair.style.top=(event.clientY-rect.top)+'px';
+    if(running) crosshair.style.display='block';
   });
-
-  area.addEventListener('click', function(e){
-    if (!running) return;
-    misses += 1;
-    missText.textContent = '미스 ' + misses;
-    missPill.style.background = 'var(--bg-danger)';
-    missPill.style.color = 'var(--text-danger)';
-    var rect = area.getBoundingClientRect();
-    var x = ((e.clientX - rect.left) / rect.width) * 100;
-    var y = ((e.clientY - rect.top) / rect.height) * 100;
-    showPop(x, y, 'miss', '#A32D2D');
+  arena.addEventListener('pointerleave',function(){crosshair.style.display='none';});
+  arena.addEventListener('click',function(event){
+    if(!running || event.target.closest('.aim-target')) return;
+    misses++;
+    pop(event.clientX,event.clientY,'MISS');
+    updateHud();
   });
-
-  startBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    startGame();
-  });
+  startButton.addEventListener('click',start);
+  for(var i=0;i<TARGET_COUNT;i++) makeTarget();
+  window.addEventListener('resize',function(){ targetNodes.forEach(function(node){ if(!node.hidden) reposition(node,null); }); });
 })();
 </script>
