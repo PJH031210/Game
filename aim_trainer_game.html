@@ -96,6 +96,14 @@
   background:rgba(128,156,197,.23); border-radius:4px; pointer-events:none;
 }
 #aim-trainer .aim-progress-fill { width:100%; height:100%; background:linear-gradient(90deg,#13dfc0,#62a8ff); box-shadow:0 0 12px #20dfff; transition:width .15s linear; }
+#aim-trainer .aim-back {
+  position:absolute; z-index:9; left:22px; bottom:18px; display:inline-flex; align-items:center; gap:8px;
+  padding:10px 15px; border:1px solid rgba(116,177,255,.72); border-radius:5px 12px;
+  background:rgba(7,14,28,.86); color:#e8f4ff; font:600 13px 'Orbitron',sans-serif;
+  letter-spacing:.03em; text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+#aim-trainer .aim-back:hover { border-color:#56e8ff; background:rgba(23,47,76,.95); }
+#aim-trainer .aim-back:focus-visible { outline:2px solid #56e8ff; outline-offset:3px; }
 #aim-trainer .aim-overlay {
   position:absolute; z-index:8; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:12px; padding:28px; text-align:center;
@@ -128,6 +136,7 @@
   #aim-trainer .aim-time { top:63px; font-size:24px; }
   #aim-trainer .aim-clock { top:64px; left:calc(50% + 54px); width:17px; }
   #aim-trainer .aim-progress { left:12px; right:12px; top:105px; }
+  #aim-trainer .aim-back { left:12px; bottom:12px; padding:8px 11px; font-size:11px; }
 
 }@media (prefers-reduced-motion: reduce) {
   #aim-trainer *, #aim-trainer *::before, #aim-trainer *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
@@ -193,6 +202,7 @@
       <button class="aim-start" id="aimStart">훈련 시작</button>
     </div>
   </div>
+  <a class="aim-back" href="/Game/" aria-label="게임 목록으로 돌아가기">← 게임 목록</a>
 </section>
 
 <script>
