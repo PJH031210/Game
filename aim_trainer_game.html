@@ -96,12 +96,6 @@
   background:rgba(128,156,197,.23); border-radius:4px; pointer-events:none;
 }
 #aim-trainer .aim-progress-fill { width:100%; height:100%; background:linear-gradient(90deg,#13dfc0,#62a8ff); box-shadow:0 0 12px #20dfff; transition:width .15s linear; }
-#aim-trainer .aim-weapon {
-  position:absolute; z-index:3; right:-1%; bottom:-4%; width:clamp(230px, 30vw, 390px);
-  filter:drop-shadow(0 18px 24px rgba(0,0,0,.78)); pointer-events:none;
-  transform:translate3d(var(--aim-gun-x, 0px), var(--aim-gun-y, 0px), 0) rotate(var(--aim-gun-angle, 0deg));
-  transform-origin:77% 82%; transition:transform .1s ease-out;
-}
 #aim-trainer .aim-overlay {
   position:absolute; z-index:8; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:12px; padding:28px; text-align:center;
@@ -134,7 +128,7 @@
   #aim-trainer .aim-time { top:63px; font-size:24px; }
   #aim-trainer .aim-clock { top:64px; left:calc(50% + 54px); width:17px; }
   #aim-trainer .aim-progress { left:12px; right:12px; top:105px; }
-  #aim-trainer .aim-weapon { right:-9%; bottom:-5%; width:190px; }
+
 }@media (prefers-reduced-motion: reduce) {
   #aim-trainer *, #aim-trainer *::before, #aim-trainer *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
@@ -191,40 +185,6 @@
     <div class="aim-progress"><div class="aim-progress-fill" id="aimProgress"></div></div>
     <div class="aim-crosshair" id="aimCrosshair" aria-hidden="true"></div>
     <div id="aimTargets" aria-label="표적"></div>
-    <svg class="aim-weapon" id="aimGun" viewBox="0 0 460 480" aria-hidden="true">
-      <defs>
-        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#59616a"/><stop offset=".16" stop-color="#252b31"/><stop offset=".55" stop-color="#11161b"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
-        <linearGradient id="gunFrame" x2="0" y2="1"><stop stop-color="#363d44"/><stop offset=".48" stop-color="#171c21"/><stop offset="1" stop-color="#090c10"/></linearGradient>
-        <linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#282e34"/><stop offset="1" stop-color="#090c10"/></linearGradient>
-        <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f1c9ad"/><stop offset=".48" stop-color="#d8a98b"/><stop offset="1" stop-color="#a87459"/></linearGradient>
-        <linearGradient id="skinThumb" x2="0" y2="1"><stop stop-color="#f6d2b5"/><stop offset="1" stop-color="#c58d6e"/></linearGradient>
-        <linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#343d48"/><stop offset="1" stop-color="#111821"/></linearGradient>
-      </defs>
-      <!-- Forearm and the broad back of the hand, kept as one natural silhouette -->
-      <path d="M460 480H268l-7-49q-4-39-22-73l-24-43q-10-17 2-28 12-11 26 1l24 22q-18-20-19-39-1-16 14-22 16-6 30 8l26 26q-12-20-4-34 9-14 25-5l31 27q-2-17 11-24 15-8 29 8l30 37q22 30 28 69l7 55Z" fill="url(#skin)" stroke="#805947" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M268 424q44-19 91-15 54 4 101 28v43H268Z" fill="url(#sleeve)" stroke="#202a35" stroke-width="6"/>
-      <path d="M272 423q45-14 88-11" fill="none" stroke="#f1c4a4" stroke-width="4" stroke-linecap="round" opacity=".62"/>
-      <!-- Compact semi-automatic pistol: flat slide, muzzle, sights, and rear serrations -->
-      <path d="M53 91q0-10 12-11l270-5q18 0 22 17l8 43q3 17-12 23l-14 5-270 1q-15 0-18-15l-7-46q-1-8 9-12Z" fill="url(#gunSlide)" stroke="#070a0d" stroke-width="7" stroke-linejoin="round"/>
-      <path d="m61 88 267-5q12 0 15 12l3 15-282 8-7-17q-3-9 4-13Z" fill="#343a40" stroke="#687078" stroke-width="3"/>
-      <path d="M53 105 32 103l-9 9 5 31q2 8 11 9l23-2" fill="#080b0e" stroke="#626b73" stroke-width="5" stroke-linejoin="round"/>
-      <ellipse cx="38" cy="128" rx="5" ry="9" fill="#020304"/>
-      <path d="M270 94v43m10-44v43m10-43v42m10-43v41m10-42v40" stroke="#080b0e" stroke-width="4" opacity=".9"/>
-      <path d="M324 74h19q7 0 9 8l2 10h-34v-9q0-9 4-9Z" fill="#1a1f24" stroke="#737b82" stroke-width="3"/>
-      <path d="M73 158h263q14 0 15 12l-6 20-106 9-17 31-42 14-19-47-59-17q-22-7-29-22Z" fill="url(#gunFrame)" stroke="#080b0e" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M159 177q9 37 43 36 21-1 25-22l-11-17" fill="none" stroke="#050709" stroke-width="11" stroke-linecap="round"/>
-      <path d="M196 181q-4 15 7 23" fill="none" stroke="#8d969e" stroke-width="4" stroke-linecap="round"/>
-      <path d="M174 222 216 211l40 125q5 15-8 23l-28 18q-15 8-23-8l-54-108q-8-16 5-28Z" fill="url(#gunGrip)" stroke="#080b0e" stroke-width="6" stroke-linejoin="round"/>
-      <path d="m164 244 63 127m-79-105 59 119m-57-88 46 93" fill="none" stroke="#555d65" stroke-width="4" opacity=".62"/>
-      <path d="M331 149q15-14 24-1l7 11-13 18-20-8Z" fill="#12171c" stroke="#050709" stroke-width="4"/>
-      <path d="M331 144h16v10h-16z" fill="#ff6238"/><circle cx="339" cy="149" r="3" fill="#ffe29c"/>
-      <path d="M79 157h182" stroke="#727a82" stroke-width="2" opacity=".45"/>
-      <path d="M79 145v12m14-11v12m14-11v12" stroke="#090c10" stroke-width="4"/>
-      <!-- Thumb lies across the near side of the frame; fingers stay wrapped around the hidden grip -->
-      <path d="M281 267q-19-12-40-31l-22-20q-13-12-23-3-10 10 1 22l45 47q13 13 28 5 15-8 11-20Z" fill="url(#skinThumb)" stroke="#93684f" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M204 218q12-3 23 7" fill="none" stroke="#f7d6bb" stroke-width="3" stroke-linecap="round"/>
-      <path d="M247 278q10 11 22 12" fill="none" stroke="#b98265" stroke-width="3" stroke-linecap="round" opacity=".65"/>
-    </svg>
 
     <div class="aim-overlay" id="aimOverlay">
       <div class="aim-overlay-kicker">TACTICAL AIM TRAINING</div>
@@ -252,7 +212,6 @@
   var timeNode = document.getElementById('aimTime');
   var progressNode = document.getElementById('aimProgress');
   var crosshair = document.getElementById('aimCrosshair');
-  var gun = document.getElementById('aimGun');
   var running = false, score = 0, misses = 0, startedAt = 0, timerId = null;
   var lastHit = null, switchTotal = 0, switchCount = 0;
   var targetNodes = [];
@@ -383,12 +342,7 @@
     crosshair.style.left=x+'px';
     crosshair.style.top=y+'px';
     if(running) crosshair.style.display='block';
-    var dx=x-rect.width*.82, dy=y-rect.height*.86;
-    var angle=Math.atan2(dy,dx)*180/Math.PI+128;
-    angle=Math.max(-45,Math.min(35,angle));
-    gun.style.setProperty('--aim-gun-x',((x/rect.width-.5)*30)+'px');
-    gun.style.setProperty('--aim-gun-y',((y/rect.height-.5)*20)+'px');
-    gun.style.setProperty('--aim-gun-angle',angle+'deg');
+
   });
   arena.addEventListener('pointerleave',function(){crosshair.style.display='none';});
   arena.addEventListener('click',function(event){
