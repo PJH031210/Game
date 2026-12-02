@@ -384,7 +384,17 @@
     pop(event.clientX,event.clientY,'MISS');
     updateHud();
   });
-  startButton.addEventListener('click',start);
+  var pointerStartedAt = 0;
+  startButton.addEventListener('pointerup',function(event){
+    if(event.button !== 0) return;
+    pointerStartedAt = Date.now();
+    start();
+  });
+  startButton.addEventListener('click',function(event){
+    event.preventDefault();
+    if(Date.now() - pointerStartedAt < 500){ pointerStartedAt = 0; return; }
+    start();
+  });
   for(var i=0;i<TARGET_COUNT;i++) makeTarget();
   function arrangeTargets(){
     targetNodes.forEach(function(node){ node.hidden=true; });
