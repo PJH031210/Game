@@ -191,26 +191,43 @@
     <div class="aim-progress"><div class="aim-progress-fill" id="aimProgress"></div></div>
     <div class="aim-crosshair" id="aimCrosshair" aria-hidden="true"></div>
     <div id="aimTargets" aria-label="표적"></div>
-    <svg class="aim-weapon" id="aimGun" viewBox="0 0 420 460" aria-hidden="true">
+    <svg class="aim-weapon" id="aimGun" viewBox="0 0 460 480" aria-hidden="true">
       <defs>
-        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#91a4b5"/><stop offset=".16" stop-color="#536273"/><stop offset=".52" stop-color="#263342"/><stop offset="1" stop-color="#101720"/></linearGradient>
-        <linearGradient id="gunFrame" x2="1" y2="1"><stop stop-color="#576779"/><stop offset=".45" stop-color="#263444"/><stop offset="1" stop-color="#0b1119"/></linearGradient>
-        <linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#354455"/><stop offset="1" stop-color="#0b1017"/></linearGradient>
-        <linearGradient id="glove" x2="0" y2="1"><stop stop-color="#536071"/><stop offset=".45" stop-color="#283341"/><stop offset="1" stop-color="#101720"/></linearGradient>
+        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#8995a0"/><stop offset=".18" stop-color="#4b5661"/><stop offset=".58" stop-color="#202a34"/><stop offset="1" stop-color="#111820"/></linearGradient>
+        <linearGradient id="gunFrame" x2="1" y2="1"><stop stop-color="#626d77"/><stop offset=".5" stop-color="#303a44"/><stop offset="1" stop-color="#151b21"/></linearGradient>
+        <linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#343d46"/><stop offset="1" stop-color="#10151b"/></linearGradient>
+        <linearGradient id="skin" x2=".15" y2="1"><stop stop-color="#f0c5a5"/><stop offset=".48" stop-color="#c88f70"/><stop offset="1" stop-color="#815543"/></linearGradient>
+        <linearGradient id="skinLight" x2="0" y2="1"><stop stop-color="#f4cfb1"/><stop offset="1" stop-color="#c58a69"/></linearGradient>
+        <linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#485564"/><stop offset="1" stop-color="#131b25"/></linearGradient>
       </defs>
-      <path d="M260 460q-18-65-42-117l35-48 64 46 57 119Z" fill="#172332" stroke="#455970" stroke-width="8"/>
-      <path d="m286 369 48 91m-70-79 45 79" fill="none" stroke="#71849a" stroke-width="5" opacity=".55"/>
-      <path d="M233 315q-27-5-46-28l-34-43q-12-15 2-27 13-10 27 4l22 23-14-41q-5-16 10-22 17-6 24 13l16 42-2-29q-1-17 15-19 17-1 20 17l4 34 9-22q7-15 21-8 13 7 6 23l-17 49q-10 29-40 39Z" fill="url(#glove)" stroke="#748397" stroke-width="7"/>
-      <path d="M65 116 86 77q7-14 24-15l151-7q20 0 27 19l15 43-12 37-112 17-7 35-44 11-12-48-36-14Z" fill="url(#gunSlide)" stroke="#9cabb9" stroke-width="7"/>
-      <path d="m102 79 155-8q12 0 16 12l5 18-183 12Z" fill="#354352" stroke="#718193" stroke-width="4"/>
-      <path d="M64 109 38 107l-7 9 6 22 37 3" fill="#090e14" stroke="#596a7d" stroke-width="6"/>
-      <path d="m117 154 127-15-3 24-117 19Z" fill="url(#gunFrame)" stroke="#647588" stroke-width="4"/>
-      <path d="m156 178 48-7 35 118q4 16-11 24l-34 17q-16 7-25-9l-39-91Z" fill="url(#gunGrip)" stroke="#8493a1" stroke-width="6"/>
-      <path d="m152 218 48 100m-63-78 46 97m-55-73 40 84" stroke="#637386" stroke-width="7" opacity=".8"/>
-      <path d="M159 181q33 0 41 19l-5 18h-12l-4-13q-4-8-19-8" fill="none" stroke="#bcc8d2" stroke-width="6"/>
-      <path d="M106 69 104 91m27-23-2 20m27-21-2 19m28-20-2 18m28-19-2 17" stroke="#d4e0e9" stroke-width="4" opacity=".65"/>
-      <path d="M267 105h24v15h-24z" fill="#ff6238"/><circle cx="278" cy="112" r="4" fill="#ffe29c"/>
-      <path d="M245 97h15v10h-15z" fill="#c8d4de"/>
+      <!-- Forearm and palm behind the pistol -->
+      <path d="M460 480H270l-5-58q-5-34-23-63l-20-39q-12-23 6-37 16-12 31 6l18 20-13-34q-7-21 10-30 18-9 30 11l19 30-5-22q-4-20 14-27 19-7 31 14l20 37q18 3 34 21 20 24 20 57Z" fill="url(#skin)" stroke="#5d3d31" stroke-width="5"/>
+      <path d="M271 422q38-21 91-19 50 2 97 28v49H270Z" fill="url(#sleeve)" stroke="#263342" stroke-width="6"/>
+      <path d="M274 422q56-19 109-10l7 17q-58-8-112 13Z" fill="#76818b" opacity=".65"/>
+      <!-- Curled fingers visible around the front of the grip -->
+      <path d="M253 268q-31-17-61-9-19 5-21 19-2 14 14 19l56 13q-31-8-46 4-14 11-5 24 7 11 25 8l43-7q-30 1-40 14-9 13 2 24 10 9 25 3l43-18q18-8 17-27l-8-51Z" fill="url(#skinLight)" stroke="#815947" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M183 284q22-8 46 1m-37 29q21-9 45-4m-34 31q20-10 43-8" fill="none" stroke="#a96f55" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+      <!-- Thumb rides naturally along the side of the frame -->
+      <path d="M274 280q-23-20-49-40-18-14-30-4-12 11 1 25l47 50q11 12 27 3 14-8 4-22Z" fill="url(#skinLight)" stroke="#815947" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M205 242q14-3 25 8" fill="none" stroke="#f2c7a6" stroke-width="4" stroke-linecap="round"/>
+      <!-- Pistol frame, trigger guard, and grip -->
+      <path d="M70 142 335 139l18 24-10 35-100 13-12 32-41 12-13-43-48-16-28-24Z" fill="url(#gunFrame)" stroke="#111820" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M173 190q8 37 40 35 19-1 24-22l-12-17" fill="none" stroke="#11171d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M205 196q-5 13 5 20" fill="none" stroke="#aeb8bf" stroke-width="5" stroke-linecap="round"/>
+      <path d="m184 225 42-12 40 133q4 13-8 20l-33 20q-13 7-20-7l-56-115q-7-14 4-25Z" fill="url(#gunGrip)" stroke="#0a0e13" stroke-width="7" stroke-linejoin="round"/>
+      <path d="m177 248 62 126m-78-105 58 118m-62-90 45 92m-25-130 59 121" fill="none" stroke="#78838d" stroke-width="5" opacity=".72"/>
+      <path d="m191 243 21-7 44 136-21 12Z" fill="#080d12" opacity=".45"/>
+      <!-- Slide and muzzle, oriented toward the training range -->
+      <path d="m49 79 282-8q18 0 22 17l8 48q2 16-14 20l-278 8q-18 0-22-17l-7-47q-2-18 9-21Z" fill="url(#gunSlide)" stroke="#080d12" stroke-width="8" stroke-linejoin="round"/>
+      <path d="m54 91 276-8q9 0 11 10l4 18-286 11-8-17q-4-12 3-14Z" fill="#39434d" stroke="#76818b" stroke-width="4"/>
+      <path d="M56 116 35 113l-8 8 5 25q2 7 10 7l23-3" fill="#10161c" stroke="#6d7882" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="39" cy="134" rx="5" ry="9" fill="#05080b"/>
+      <path d="M258 91v45m13-46v44m13-45v44m13-45v43m13-44v42" stroke="#111820" stroke-width="5" opacity=".82"/>
+      <path d="M311 71h20q8 0 9 8v10h-35V82q0-11 6-11Z" fill="#242d36" stroke="#7d8790" stroke-width="4"/>
+      <path d="M80 162h173" stroke="#8e99a2" stroke-width="3" opacity=".55"/>
+      <path d="M85 151v12m17-11v12m17-11v12" stroke="#121920" stroke-width="4"/>
+      <path d="M322 147h15v11h-15z" fill="#ff6238"/><circle cx="329" cy="152" r="3" fill="#ffe29c"/>
+      <path d="M76 133h12" stroke="#d8e0e6" stroke-width="5" stroke-linecap="round"/>
     </svg>
 
     <div class="aim-overlay" id="aimOverlay">
