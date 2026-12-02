@@ -193,43 +193,37 @@
     <div id="aimTargets" aria-label="표적"></div>
     <svg class="aim-weapon" id="aimGun" viewBox="0 0 460 480" aria-hidden="true">
       <defs>
-        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#8995a0"/><stop offset=".18" stop-color="#4b5661"/><stop offset=".58" stop-color="#202a34"/><stop offset="1" stop-color="#111820"/></linearGradient>
-        <linearGradient id="gunFrame" x2="1" y2="1"><stop stop-color="#626d77"/><stop offset=".5" stop-color="#303a44"/><stop offset="1" stop-color="#151b21"/></linearGradient>
-        <linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#343d46"/><stop offset="1" stop-color="#10151b"/></linearGradient>
-        <linearGradient id="skin" x2=".15" y2="1"><stop stop-color="#f0c5a5"/><stop offset=".48" stop-color="#c88f70"/><stop offset="1" stop-color="#815543"/></linearGradient>
-        <linearGradient id="skinLight" x2="0" y2="1"><stop stop-color="#f4cfb1"/><stop offset="1" stop-color="#c58a69"/></linearGradient>
-        <linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#485564"/><stop offset="1" stop-color="#131b25"/></linearGradient>
+        <linearGradient id="gunSlide" x2="0" y2="1"><stop stop-color="#59616a"/><stop offset=".16" stop-color="#252b31"/><stop offset=".55" stop-color="#11161b"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+        <linearGradient id="gunFrame" x2="0" y2="1"><stop stop-color="#363d44"/><stop offset=".48" stop-color="#171c21"/><stop offset="1" stop-color="#090c10"/></linearGradient>
+        <linearGradient id="gunGrip" x2="0" y2="1"><stop stop-color="#282e34"/><stop offset="1" stop-color="#090c10"/></linearGradient>
+        <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f1c9ad"/><stop offset=".48" stop-color="#d8a98b"/><stop offset="1" stop-color="#a87459"/></linearGradient>
+        <linearGradient id="skinThumb" x2="0" y2="1"><stop stop-color="#f6d2b5"/><stop offset="1" stop-color="#c58d6e"/></linearGradient>
+        <linearGradient id="sleeve" x2="0" y2="1"><stop stop-color="#343d48"/><stop offset="1" stop-color="#111821"/></linearGradient>
       </defs>
-      <!-- Forearm and palm behind the pistol -->
-      <path d="M460 480H270l-5-58q-5-34-23-63l-20-39q-12-23 6-37 16-12 31 6l18 20-13-34q-7-21 10-30 18-9 30 11l19 30-5-22q-4-20 14-27 19-7 31 14l20 37q18 3 34 21 20 24 20 57Z" fill="url(#skin)" stroke="#5d3d31" stroke-width="5"/>
-      <path d="M271 422q38-21 91-19 50 2 97 28v49H270Z" fill="url(#sleeve)" stroke="#263342" stroke-width="6"/>
-      <path d="M274 422q56-19 109-10l7 17q-58-8-112 13Z" fill="#76818b" opacity=".65"/>
-      <!-- Pistol frame, trigger guard, and grip -->
-      <path d="M70 142 335 139l18 24-10 35-100 13-12 32-41 12-13-43-48-16-28-24Z" fill="url(#gunFrame)" stroke="#111820" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M173 190q8 37 40 35 19-1 24-22l-12-17" fill="none" stroke="#11171d" stroke-width="12" stroke-linecap="round"/>
-      <path d="M205 196q-5 13 5 20" fill="none" stroke="#aeb8bf" stroke-width="5" stroke-linecap="round"/>
-      <path d="m184 225 42-12 40 133q4 13-8 20l-33 20q-13 7-20-7l-56-115q-7-14 4-25Z" fill="url(#gunGrip)" stroke="#0a0e13" stroke-width="7" stroke-linejoin="round"/>
-      <path d="m177 248 62 126m-78-105 58 118m-62-90 45 92m-25-130 59 121" fill="none" stroke="#78838d" stroke-width="5" opacity=".72"/>
-      <path d="m191 243 21-7 44 136-21 12Z" fill="#080d12" opacity=".45"/>
-      <!-- Fingers curl around the grip in front, with separate knuckles and folds -->
-      <path d="M229 258q-27-13-48-2-15 8-12 20 2 11 17 16l52 14q14 3 18-9 4-11-9-18Z" fill="url(#skinLight)" stroke="#805746" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M239 286q-29-12-50 1-14 9-10 21 4 12 20 15l48 10q14 2 17-10 3-11-10-18Z" fill="url(#skinLight)" stroke="#805746" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M247 315q-27-9-46 5-12 10-6 21 5 10 19 12l42 5q13 1 15-10 2-10-10-16Z" fill="url(#skinLight)" stroke="#805746" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M180 269q17-7 34-1m-28 31q17-7 35-2m-27 31q16-7 31-3" fill="none" stroke="#a96f55" stroke-width="3" stroke-linecap="round"/>
-      <!-- Thumb rests along the frame, opposite the curled fingers -->
-      <path d="M282 271q-19-17-43-36-16-13-27-4-10 9 1 22l44 45q11 11 23 2 12-8 2-21Z" fill="url(#skinLight)" stroke="#805746" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M219 238q12-3 22 7" fill="none" stroke="#f4c9a8" stroke-width="3" stroke-linecap="round"/>
-      <!-- Slide and muzzle, oriented toward the training range -->
-      <path d="m49 79 282-8q18 0 22 17l8 48q2 16-14 20l-278 8q-18 0-22-17l-7-47q-2-18 9-21Z" fill="url(#gunSlide)" stroke="#080d12" stroke-width="8" stroke-linejoin="round"/>
-      <path d="m54 91 276-8q9 0 11 10l4 18-286 11-8-17q-4-12 3-14Z" fill="#39434d" stroke="#76818b" stroke-width="4"/>
-      <path d="M56 116 35 113l-8 8 5 25q2 7 10 7l23-3" fill="#10161c" stroke="#6d7882" stroke-width="6" stroke-linejoin="round"/>
-      <ellipse cx="39" cy="134" rx="5" ry="9" fill="#05080b"/>
-      <path d="M258 91v45m13-46v44m13-45v44m13-45v43m13-44v42" stroke="#111820" stroke-width="5" opacity=".82"/>
-      <path d="M311 71h20q8 0 9 8v10h-35V82q0-11 6-11Z" fill="#242d36" stroke="#7d8790" stroke-width="4"/>
-      <path d="M80 162h173" stroke="#8e99a2" stroke-width="3" opacity=".55"/>
-      <path d="M85 151v12m17-11v12m17-11v12" stroke="#121920" stroke-width="4"/>
-      <path d="M322 147h15v11h-15z" fill="#ff6238"/><circle cx="329" cy="152" r="3" fill="#ffe29c"/>
-      <path d="M76 133h12" stroke="#d8e0e6" stroke-width="5" stroke-linecap="round"/>
+      <!-- Forearm and the broad back of the hand, kept as one natural silhouette -->
+      <path d="M460 480H268l-7-49q-4-39-22-73l-24-43q-10-17 2-28 12-11 26 1l24 22q-18-20-19-39-1-16 14-22 16-6 30 8l26 26q-12-20-4-34 9-14 25-5l31 27q-2-17 11-24 15-8 29 8l30 37q22 30 28 69l7 55Z" fill="url(#skin)" stroke="#805947" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M268 424q44-19 91-15 54 4 101 28v43H268Z" fill="url(#sleeve)" stroke="#202a35" stroke-width="6"/>
+      <path d="M272 423q45-14 88-11" fill="none" stroke="#f1c4a4" stroke-width="4" stroke-linecap="round" opacity=".62"/>
+      <!-- Compact semi-automatic pistol: flat slide, muzzle, sights, and rear serrations -->
+      <path d="M53 91q0-10 12-11l270-5q18 0 22 17l8 43q3 17-12 23l-14 5-270 1q-15 0-18-15l-7-46q-1-8 9-12Z" fill="url(#gunSlide)" stroke="#070a0d" stroke-width="7" stroke-linejoin="round"/>
+      <path d="m61 88 267-5q12 0 15 12l3 15-282 8-7-17q-3-9 4-13Z" fill="#343a40" stroke="#687078" stroke-width="3"/>
+      <path d="M53 105 32 103l-9 9 5 31q2 8 11 9l23-2" fill="#080b0e" stroke="#626b73" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="128" rx="5" ry="9" fill="#020304"/>
+      <path d="M270 94v43m10-44v43m10-43v42m10-43v41m10-42v40" stroke="#080b0e" stroke-width="4" opacity=".9"/>
+      <path d="M324 74h19q7 0 9 8l2 10h-34v-9q0-9 4-9Z" fill="#1a1f24" stroke="#737b82" stroke-width="3"/>
+      <path d="M73 158h263q14 0 15 12l-6 20-106 9-17 31-42 14-19-47-59-17q-22-7-29-22Z" fill="url(#gunFrame)" stroke="#080b0e" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M159 177q9 37 43 36 21-1 25-22l-11-17" fill="none" stroke="#050709" stroke-width="11" stroke-linecap="round"/>
+      <path d="M196 181q-4 15 7 23" fill="none" stroke="#8d969e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M174 222 216 211l40 125q5 15-8 23l-28 18q-15 8-23-8l-54-108q-8-16 5-28Z" fill="url(#gunGrip)" stroke="#080b0e" stroke-width="6" stroke-linejoin="round"/>
+      <path d="m164 244 63 127m-79-105 59 119m-57-88 46 93" fill="none" stroke="#555d65" stroke-width="4" opacity=".62"/>
+      <path d="M331 149q15-14 24-1l7 11-13 18-20-8Z" fill="#12171c" stroke="#050709" stroke-width="4"/>
+      <path d="M331 144h16v10h-16z" fill="#ff6238"/><circle cx="339" cy="149" r="3" fill="#ffe29c"/>
+      <path d="M79 157h182" stroke="#727a82" stroke-width="2" opacity=".45"/>
+      <path d="M79 145v12m14-11v12m14-11v12" stroke="#090c10" stroke-width="4"/>
+      <!-- Thumb lies across the near side of the frame; fingers stay wrapped around the hidden grip -->
+      <path d="M281 267q-19-12-40-31l-22-20q-13-12-23-3-10 10 1 22l45 47q13 13 28 5 15-8 11-20Z" fill="url(#skinThumb)" stroke="#93684f" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M204 218q12-3 23 7" fill="none" stroke="#f7d6bb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M247 278q10 11 22 12" fill="none" stroke="#b98265" stroke-width="3" stroke-linecap="round" opacity=".65"/>
     </svg>
 
     <div class="aim-overlay" id="aimOverlay">
